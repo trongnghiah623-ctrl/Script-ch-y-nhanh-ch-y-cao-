@@ -1,0 +1,40 @@
+-- Speed + Jump Tool
+-- By ChatGPT
+
+local tool = script.Parent
+local player = game.Players.LocalPlayer
+
+-- TÙY CHỈNH
+local SPEED_ON = 50      -- tốc độ khi bật
+local JUMP_ON  = 120     -- lực nhảy khi bật
+
+local SPEED_OFF = 16     -- tốc độ mặc định
+local JUMP_OFF  = 50     -- nhảy mặc định
+
+local humanoid
+
+-- Khi nhân vật spawn
+local function onCharacterAdded(char)
+	humanoid = char:WaitForChild("Humanoid")
+end
+
+if player.Character then
+	onCharacterAdded(player.Character)
+end
+player.CharacterAdded:Connect(onCharacterAdded)
+
+-- Khi cầm tool
+tool.Equipped:Connect(function()
+	if humanoid then
+		humanoid.WalkSpeed = SPEED_ON
+		humanoid.JumpPower = JUMP_ON
+	end
+end)
+
+-- Khi bỏ tool
+tool.Unequipped:Connect(function()
+	if humanoid then
+		humanoid.WalkSpeed = SPEED_OFF
+		humanoid.JumpPower = JUMP_OFF
+	end
+end)
